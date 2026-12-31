@@ -1,4 +1,4 @@
-#!name = {{@package 'displayName'}}
+#!name = {{@package 'displayName'}} β
 #!desc = {{inline (@package 'description')}}
 #!openUrl = {{@package 'openUrl'}}
 #!author = {{@package 'contributors'}}
@@ -14,7 +14,7 @@
 {{{arguments}}}
 
 [Rewrite]
-response if ${url} ~= /^https:\/\/dualsubs\.github\.io\/api\/Spotify(?:\?.*)?$/i then response.body.mock_file("json", "https://gist.githubusercontent.com/VirgilClyne/e60d056221d3d42ef6fa30c4e3ea8a51/raw/DualSubs.Spotify.dev.PreferencePanes.json", 200) | response.header.add(["X-PreferencePanes-Version", "Cache-Control"], ["{{version}}", "no-store"])
+response if ${url} ~= /^https:\/\/dualsubs\.github\.io\/api\/Spotify(?:\?.*)?$/i then response.body.mock_file("json", "https://gist.githubusercontent.com/VirgilClyne/e60d056221d3d42ef6fa30c4e3ea8a51/raw/DualSubs.Spotify.PreferencePanes.json", 200) | response.header.add(["X-PreferencePanes-Version", "Cache-Control"], ["{{version}}", "no-store"])
 
 [Script]
 http-request ^https:\/\/dualsubs\.github\.io\/api\/(?:get|set|delete)(?:\?.*)?$ requires-body=1, script-path=https://github.com/NSNanoCat/PreferencePanes/releases/latest/download/api.js, tag=PreferencePanes.API

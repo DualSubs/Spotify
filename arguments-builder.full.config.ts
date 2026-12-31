@@ -1,30 +1,4 @@
-import { type ArgumentItem, defineConfig } from "@nsnanocat/arguments-builder";
-
-export const output = {
-	surge: {
-		path: "./dist/DualSubs.Spotify.sgmodule",
-		transformEgern: {
-			path: "./dist/DualSubs.Spotify.yaml"
-		}
-	},
-	loon: {
-		path: "./dist/DualSubs.Spotify.plugin"
-	},
-	customItems: [
-		{
-			path: "./dist/DualSubs.Spotify.snippet",
-			template: "./template/quantumultx.handlebars"
-		},
-		{
-			path: "./dist/DualSubs.Spotify.stoverride",
-			template: "./template/stash.handlebars"
-		}
-	],
-	boxjs: {
-		path: "./template/boxjs.settings.json",
-		scope: "@DualSubs.Spotify.Settings"
-	}
-};
+import type { ArgumentItem } from "@nsnanocat/arguments-builder";
 
 export const argTypes: ArgumentItem = {
 	key: "Types",
@@ -159,5 +133,3 @@ export const panelSpotifyLogLevel: ArgumentItem = {
 };
 
 export const moduleArgs: ArgumentItem[] = [argTypes, argLanguages0, argLanguages1, argVendor, argLrcVendor, argStorage, argLogLevel, { ...panelSpotifyLogLevel, exclude: ["surge", "loon", "boxjs", "dts"] }];
-
-export default defineConfig({ output: { boxjs: output.boxjs, dts: { isExported: true, path: "./src/types.d.ts" } }, args: moduleArgs });

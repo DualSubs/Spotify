@@ -6,7 +6,9 @@ import vm from "node:vm";
 const suffix = process.env.SETTINGS_CHANNEL === "dev" ? ".dev" : "";
 
 test("module settings retain both proxy response protocols and bodyless HEAD detection", async () => {
-	const expected = JSON.parse(await readFile(`dist/DualSubs.Spotify${suffix}.PreferencePanes.json`, "utf8"));
+	const expected = JSON.parse(await readFile("dist/DualSubs.Spotify.PreferencePanes.json", "utf8"));
+	assert.equal(expected.id, "DualSubs.Spotify");
+	assert.equal(expected.name, "🍿️ DualSubs: 🎵 Spotify");
 	const source = await readFile(`dist/config${suffix}.bundle.js`, "utf8");
 	for (const method of ["GET", "HEAD"])
 		for (const quantumult of [false, true]) {

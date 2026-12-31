@@ -1,5 +1,6 @@
 # 🍿️ DualSubs: 🎵 Spotify
 
+开发版 Loon 订阅已改用 [DualSubs.Spotify.dev.lpx](https://gist.githubusercontent.com/VirgilClyne/e60d056221d3d42ef6fa30c4e3ea8a51/raw/DualSubs.Spotify.dev.lpx)。原 `.dev.plugin` 用户请重新订阅。
 
 ## 本地设置
 
